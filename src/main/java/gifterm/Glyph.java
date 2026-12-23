@@ -17,8 +17,12 @@ public class Glyph {
         return new Glyph(width, HexFormat.of().parseHex(hex));
     }
 
+    public int getCellWidth() {
+        return (width + 7) / 8;
+    }
+
     public void print() {
-        int bytesPerRow = (width + 7) / 8;
+        int bytesPerRow = getCellWidth();
 
         for (int y = 0; y < height; y++) {
             StringBuilder line = new StringBuilder();
