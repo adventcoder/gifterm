@@ -3,14 +3,15 @@ package gifterm;
 public class Cell {
     public int codePoint;
     public int cellIndex;
-    public int style;
+    public int style = makeStyle(0, 7);
 
     public Cell() {
         clear();
     }
 
     public void clear() {
-        set(' ', 0, makeStyle(0, 7));
+        this.codePoint = ' ';
+        this.cellIndex = 0;
     }
 
     public void set(int codePoint, int cellIndex, int style) {
