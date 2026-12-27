@@ -25,17 +25,13 @@ public class TerminalConfig {
 
     public int width;
     public int height;
-    public Font font;
-    public int[] palette = new int[16];
-    public Charset charset;
+    public Font font = Font.getDefault();
+    public int[] palette = TerminalConfig.DEFAULT_PALETTE;
+    public Charset charset = StandardCharsets.UTF_8;
 
-    public static TerminalConfig getDefault(int width, int height) {
-        return new TerminalConfig()
-            .width(width)
-            .height(height)
-            .font(Font.getDefault())
-            .palette(DEFAULT_PALETTE)
-            .charset(StandardCharsets.UTF_8);
+    public TerminalConfig(int width, int height) {
+        this.width = width;
+        this.height = height;
     }
 
     public TerminalConfig width(int width) {
@@ -49,11 +45,7 @@ public class TerminalConfig {
     }
 
     public TerminalConfig palette(int[] palette) {
-        return palette(palette, 0, palette.length);
-    }
-
-    public TerminalConfig palette(int[] palette, int start, int end) {
-        System.arraycopy(palette, start, this.palette, 0, Math.min(end - start, palette.length));
+        this.palette = palette;
         return this;
     }
 

@@ -23,7 +23,7 @@ public class Terminal implements Closeable {
     // need to maintain scroll state also
 
     public Terminal(OutputStream out, int width, int height) throws IOException {
-        this(out, TerminalConfig.getDefault(width, height));
+        this(out, new TerminalConfig(width, height));
     }
 
     public Terminal(OutputStream out, TerminalConfig config) throws IOException {
@@ -59,6 +59,26 @@ public class Terminal implements Closeable {
         cursorX += glyph.cellWidth;
     }
 
+    public void backspace() {
+
+    }
+
+    public void tab() {
+
+    }
+
+    public void lineFeed() {
+
+    }
+
+    public void formFeed() {
+
+    }
+
+    public void carriageReturn() {
+
+    }
+ 
     public void captureFrame(long time, TimeUnit unit) throws IOException {
         // writer.writeGraphicControlExt();
         // writer.writeImage();
